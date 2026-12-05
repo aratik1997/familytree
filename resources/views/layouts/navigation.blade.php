@@ -19,6 +19,13 @@
                     <x-nav-link :href="route('tree.index')" :active="request()->routeIs('tree.*')">
                         {{ __('Family tree') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('selfcare.page')" :active="request()->routeIs('selfcare.*')">
+                        {{ __('Selfcare') }}
+                    </x-nav-link>
+                    {{-- Hisab, the family finance app: opens signed in (single sign-on). --}}
+                    <x-nav-link :href="route('hisab.open')" :active="false">
+                        {{ __('Finance') }}
+                    </x-nav-link>
                     @if (Auth::user()->canManageTree())
                         <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
                             {{ __('Admin') }}
@@ -95,6 +102,12 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('tree.index')" :active="request()->routeIs('tree.*')">
                 {{ __('Family tree') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('selfcare.page')" :active="request()->routeIs('selfcare.*')">
+                {{ __('Selfcare') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('hisab.open')" :active="false">
+                {{ __('Finance') }}
             </x-responsive-nav-link>
             @if (Auth::user()->canManageTree())
                 <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">

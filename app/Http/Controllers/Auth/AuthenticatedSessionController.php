@@ -42,6 +42,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        // Signing out here also signs out of Hisab (finance.khandanilegacy.com).
+        return redirect('/')->withCookie(\App\Http\Controllers\HisabAuthController::forget());
     }
 }

@@ -145,3 +145,28 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 require __DIR__.'/auth.php';
+
+// Selfcare site: sign-in check (shared secret, no CSRF token because it is server to server)
+Route::post('/selfcare/verify', [\App\Http\Controllers\SelfcareAuthController::class, 'verify'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->middleware('throttle:20,1')
+    ->name('selfcare.verify');
+
+// Selfcare: signed-in family members go straight to Selfcare (single sign-on hand-off)
+Route::get('/selfcare/open', [\App\Http\Controllers\SelfcareAuthController::class, 'open'])
+    ->middleware('auth')
+    ->name('selfcare.open');
+
+// Selfcare: a page for family members that opens the Selfcare site (signed-in family only)
+Route::get('/selfcare', function () {
+    return view('selfcare');
+})->middleware('auth')->name('selfcare.page');
+
+// Hisab (finance.khandanilegacy.com): signed-in members get the shared sign-in cookie, then go back
+Route::get('/hisab/open', [\App\Http\Controllers\HisabAuthController::class, 'open'])
+    ->middleware(['auth', 'throttle:30,1'])
+    ->name('hisab.open');
+
+// Hisab's "Sign out" link: a confirmation page that posts to the normal logout
+Route::get('/hisab/logout', [\App\Http\Controllers\HisabAuthController::class, 'logout'])
+    ->name('hisab.logout');

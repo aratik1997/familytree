@@ -6,6 +6,7 @@
                 <h2 class="text-2xl mt-1">{{ __('Family members') }}</h2>
             </div>
             <div class="flex flex-wrap gap-2">
+                <a href="{{ route('hisab.open') }}" class="btn btn-secondary">{{ __('Finance') }}</a>
                 @if (auth()->user()->is_super_admin)
                     <a href="{{ route('admin.moderators.index') }}" class="btn btn-secondary">{{ __('Moderators') }}</a>
                     <a href="{{ route('admin.mail-check') }}" class="btn btn-secondary">{{ __('Email check') }}</a>

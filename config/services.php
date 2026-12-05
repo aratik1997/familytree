@@ -47,4 +47,21 @@ return [
         'folder' => env('CLOUDINARY_FOLDER', 'khandani-legacy'),
     ],
 
+
+    /*
+     * Selfcare site (selfcare.khandanilegacy.com) checks family-tree logins with this secret.
+     */
+    'selfcare' => [
+        'secret' => env('SELFCARE_SHARED_SECRET'),
+    ],
+
+    /*
+     * Hisab (finance.khandanilegacy.com) trusts this site's login: a signed token in the
+     * kl_auth cookie. The secret must match AUTH_JWT_SECRET in Hisab's .env (32+ characters).
+     */
+    'hisab' => [
+        'secret' => env('HISAB_JWT_SECRET'),
+        'url' => env('HISAB_URL', 'https://finance.khandanilegacy.com'),
+        'cookie_domain' => env('HISAB_COOKIE_DOMAIN', '.khandanilegacy.com'),
+    ],
 ];
